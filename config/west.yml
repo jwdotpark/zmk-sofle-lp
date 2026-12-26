@@ -14,7 +14,8 @@ manifest:
    #    revision: main 
     - name: eyelash_sofle
       url: https://github.com/a741725193/zmk-sofle
-      revision: main
+      # Pin the last upstream revision predating our successful 2026-08-09 ZMK v0.3.0 build.
+      revision: cad147725279b0635a3d512ac99f6668bfec3704
     - name: zmk
       remote: zmkfirmware
       revision: v0.3.0
