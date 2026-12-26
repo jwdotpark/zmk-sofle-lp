@@ -75,7 +75,10 @@ CONFIG_BT_CTLR_TX_PWR_PLUS_8=y
 CONFIG_ZMK_HID_REPORT_TYPE_NKRO=n
 #CONFIG_ZMK_HID_CONSUMER_REPORT_USAGES_BASIC=y
 
-#EC11 enable
+# EC11: handle encoder edges on a dedicated thread instead of the system workqueue.
+# The EC11 driver masks both GPIO interrupts until its trigger handler completes.
 CONFIG_EC11=y
-CONFIG_EC11_TRIGGER_GLOBAL_THREAD=y
+CONFIG_EC11_TRIGGER_OWN_THREAD=y
+CONFIG_EC11_THREAD_PRIORITY=7
+CONFIG_EC11_THREAD_STACK_SIZE=2048
 CONFIG_ZMK_POINTING=y
